@@ -1,0 +1,128 @@
+// Ilustracje rysowane kodem, z tych samych klocków na każdej stronie.
+const C = {
+  ink: "#12343b", sky: "#dceff2", cloud: "#ffffff", sun: "#ffc857",
+  hillFar: "#bfe0d6", hillNear: "#93cbb6", grass: "#4a9a79", pine: "#1f5f50", pineLight: "#2d7763",
+  roof: "#e4572e", roofDark: "#c4431e", wall: "#fff8ec", wallShade: "#f0e2ca",
+  glass: "#a9d8e0", glassLight: "#d3edf1", wood: "#8a5a3c", grey: "#c9d6d8", road: "#35606a",
+};
+const at = (x, y, s, inner, cls = "") =>
+  `<g transform="translate(${x} ${y}) scale(${s})">${cls ? `<g class="${cls}">${inner}</g>` : inner}</g>`;
+
+const pine = (x, y, s = 1, c = C.pine) => at(x, y, s,
+  `<path fill="${C.wood}" d="M-5-24H5V0H-5z"/><path fill="${c}" d="M0-150 26-98H14L36-60H20L44-18H-44L-20-60H-36L-14-98H-26z"/>`);
+const tree = (x, y, s = 1) => at(x, y, s,
+  `<path fill="${C.wood}" d="M-5-60H5V0H-5z"/><circle cy="-88" r="42" fill="${C.pineLight}"/><circle cx="-14" cy="-98" r="16" fill="${C.grass}"/>`);
+const bush = (x, y, s = 1) => at(x, y, s, `<path fill="${C.pineLight}" d="M-44 0a22 22 0 0 1 16-36 30 30 0 0 1 56 0A22 22 0 0 1 44 0z"/>`);
+const cloud = (x, y, s = 1) => at(x, y, s,
+  `<path fill="${C.cloud}" d="M-70 0a22 22 0 0 1 4-43 34 34 0 0 1 62-14 28 28 0 0 1 46 16A21 21 0 0 1 50 0z"/>`);
+
+const wheel = (x) => `<circle cx="${x}" cy="-24" r="25" fill="${C.ink}"/><circle cx="${x}" cy="-24" r="11" fill="${C.grey}"/>`;
+const car = (x, y, s = 1, cls = "") => at(x, y, s,
+  `<path fill="${C.sun}" d="M8-30c-2-26 8-38 36-42l38-36c7-6 13-8 24-8h60c13 0 22 4 30 13l26 32c24 3 34 14 34 34v7c0 5-3 8-8 8H16c-5 0-8-3-8-8z"/>
+  <path fill="#f0b338" d="M8-40h248v10c0 5-3 8-8 8H16c-5 0-8-3-8-8z"/>
+  <path fill="${C.glass}" d="M72-74 98-100c3-3 6-4 10-4h22v30z"/><path fill="${C.glass}" d="M140-104h24c9 0 15 3 21 10l16 20h-61z"/>
+  <path fill="${C.glassLight}" d="m84-74 26-30h10L94-74zM150-74l20-29 7 3-18 26z"/>
+  <path fill="${C.ink}" d="M142-62h16v5h-16z"/><path fill="${C.wall}" d="M246-60c7 3 10 8 10 15h-12z"/><path fill="${C.roof}" d="M9-56h11v13H8z"/>
+  ${wheel(60)}${wheel(206)}`, cls);
+
+const win = (x, y, w = 54, h = 56) =>
+  `<path fill="${C.ink}" d="M${x - 5} ${y - 5}h${w + 10}v${h + 10}h-${w + 10}z"/><path fill="${C.glass}" d="M${x} ${y}h${w}v${h}h-${w}z"/><path fill="${C.glassLight}" d="M${x} ${y + h}v-20l${w - 18}-${h - 20}h18z"/><path fill="${C.wall}" d="M${x + w / 2 - 2} ${y}h4v${h}h-4z"/>`;
+const flowers = (x, y, w) =>
+  `<path fill="${C.wood}" d="M${x} ${y}h${w}v11h-${w}z"/>` +
+  Array.from({ length: Math.floor(w / 11) }, (_, i) => `<circle cx="${x + 7 + i * 11}" cy="${y - 2}" r="6" fill="${i % 2 ? C.roof : C.sun}"/>`).join("");
+const house = (x, y, s = 1) => at(x, y, s,
+  `<path fill="${C.roofDark}" d="M214-262h34v76h-34z"/><path fill="${C.ink}" d="M209-270h44v12h-44z"/>
+  <path fill="${C.wall}" d="M20-140 150-250 280-140V0H20z"/><path fill="${C.wallShade}" d="M20-16h260V0H20z"/>
+  <path fill="${C.roof}" d="M150-272 306-140l-15 17L150-242 9-123l-15-17z"/>
+  <circle cx="150" cy="-186" r="20" fill="${C.ink}"/><circle cx="150" cy="-186" r="15" fill="${C.glass}"/>
+  ${win(48, -112)}${flowers(42, -48, 66)}${win(198, -112)}${flowers(192, -48, 66)}
+  <path fill="${C.ink}" d="M124 0v-104a26 26 0 0 1 52 0V0z"/><circle cx="166" cy="-52" r="4" fill="${C.sun}"/><path fill="${C.glass}" d="M136-98a14 14 0 0 1 28 0v16h-28z"/>
+  <path fill="${C.grey}" d="M112-8h76v8h-76z"/>`);
+
+const shop = (x, y, s = 1) => {
+  const n = 8, w = 300 / n;
+  const awning = Array.from({ length: n }, (_, i) =>
+    `<path fill="${i % 2 ? C.wall : C.roof}" d="M${i * w} -150h${w}v34a${w / 2} ${w / 2} 0 0 1-${w} 0z"/>`).join("");
+  return at(x, y, s,
+    `<path fill="#2f6f7a" d="M10-226h280V0H10z"/><path fill="${C.ink}" d="M0-238h300v18H0z"/>
+    <path fill="${C.sun}" d="M70-206h160v36H70z"/><path fill="${C.ink}" d="M86-194h70v5H86zM86-182h104v5H86z"/><circle cx="208" cy="-188" r="9" fill="${C.roof}"/>
+    <path fill="${C.ink}" d="M28-120h150v98H28z"/><path fill="${C.glass}" d="M34-120h138v92H34z"/><path fill="${C.glassLight}" d="M34-28v-24l68-68h34L46-28z"/>
+    <path fill="${C.wood}" d="M44-44h118v6H44z"/><path fill="${C.wall}" d="M56-68h26v24H56zM90-60h20v16H90z"/><path fill="${C.sun}" d="M118-76h30v32h-30z"/>
+    <path fill="${C.ink}" d="M200-120h66V0h-66z"/><path fill="${C.glass}" d="M208-112h50v74h-50z"/><path fill="${C.sun}" d="M250-34h8v16h-8z"/>
+    <path fill="#25596a" d="M10-14h190V0H10z"/>${awning}<path fill="${C.ink}" d="M0-154h300v8H0z"/>`);
+};
+
+const lamp = (x, y, s = 1) => at(x, y, s,
+  `<path fill="${C.ink}" d="M-3-150h6V0h-6zM-10-6h20v6h-20z"/><path fill="${C.sun}" d="M-11-172h22l-4 24H-7z"/><path fill="${C.ink}" d="M-15-178h30v7h-30z"/>`);
+const fence = (x, y, n) => {
+  let d = `M${x} ${y - 34}h${n * 18}v6h-${n * 18}zM${x} ${y - 16}h${n * 18}v6h-${n * 18}z`;
+  for (let i = 0; i < n; i++) d += `M${x + 4 + i * 18} ${y}v-42l5-7 5 7v42z`;
+  return `<path fill="${C.wall}" d="${d}"/>`;
+};
+const road = (w, y, h) => {
+  let dash = "";
+  for (let x = 20; x < w; x += 96) dash += `M${x} ${y + h / 2 - 3}h48v6h-48z`;
+  return `<path fill="${C.road}" d="M0 ${y}h${w}v${h}H0z"/><path fill="${C.sun}" d="${dash}"/>`;
+};
+const hills = (w, y, amp, c, period) => {
+  let d = `M0 ${y}`;
+  for (let x = 0; x < w; x += period) d += `q${period / 4}-${amp} ${period / 2} 0t${period / 2} 0`;
+  return `<path fill="${c}" d="${d}V600H0z"/>`;
+};
+const forest = (list, y, c) => list.map(([x, s]) => pine(x, y, s, c)).join("");
+const svg = (w, h, cls, body) =>
+  `<svg class="${cls}" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" aria-hidden="true" focusable="false">${body}</svg>`;
+
+// Szeroka scena pod nagłówkiem: auto, dom i firma stoją nad kolumnami z ofertą.
+export const heroWide = () => {
+  const w = 2560, g = 372, o = 560; // o = lewy brzeg okna 1440 px
+  const row = (from, to, step, base) =>
+    Array.from({ length: Math.ceil((to - from) / step) }, (_, i) => [from + i * step, base + ((i * 7) % 5) * 0.09]);
+  return svg(w, 440, "scene scene-wide",
+    `<circle cx="${o + 1190}" cy="92" r="50" fill="${C.sun}"/>${cloud(o + 330, 168, 1)}${cloud(o + 1330, 176, 0.8)}${cloud(o - 220, 120, 1.2)}${cloud(w - 260, 90, 1)}
+    ${hills(w, 300, 90, C.hillFar, 940)}${hills(w, 338, 70, C.hillNear, 1280)}
+    ${forest(row(0, o + 150, 62, 0.8), g, C.pine)}${forest(row(o + 1330, w, 66, 0.8), g, C.pine)}
+    <path fill="${C.grass}" d="M0 ${g - 12}h${w}v40H0z"/>
+    ${pine(o + 455, g, 1.05)}${pine(o + 510, g, 0.75, C.pineLight)}${tree(o + 905, g, 1.1)}${bush(o + 868, g, 0.7)}
+    ${fence(o + 468, g, 5)}${house(o + 552, g, 0.98)}${shop(o + 950, g, 1)}${bush(o + 1290, g, 0.8)}${lamp(o + 128, g, 1)}
+    ${road(w, g, 68)}${car(o + 160, g + 40, 1, "car")}`);
+};
+export const heroNarrow = () => {
+  const w = 780, g = 300;
+  return svg(w, 372, "scene scene-narrow",
+    `<circle cx="700" cy="56" r="34" fill="${C.sun}"/>${cloud(592, 62, 0.8)}${cloud(90, 84, 0.8)}
+    ${hills(w, 240, 60, C.hillFar, 520)}${hills(w, 268, 50, C.hillNear, 780)}
+    ${forest([[14, 0.9], [66, 1.1], [120, 0.85], [172, 1], [222, 0.8]], g, C.pine)}
+    <path fill="${C.grass}" d="M0 ${g - 10}h${w}v30H0z"/>${house(238, g, 0.82)}${tree(498, g, 0.8)}${shop(526, g, 0.8)}
+    ${road(w, g, 72)}${car(18, g + 44, 0.98, "car")}`);
+};
+
+const panel = (body) => svg(640, 460, "spot", `<path fill="${C.sky}" d="M0 0h640v460H0z"/>${body}`);
+export const spotCar = () => panel(
+  `<circle cx="520" cy="96" r="44" fill="${C.sun}"/>${cloud(200, 116, 1.1)}${cloud(420, 176, 0.7)}
+  ${hills(640, 300, 90, C.hillFar, 640)}${hills(640, 336, 60, C.hillNear, 900)}
+  ${forest([[30, 0.9], [92, 1.2], [160, 0.95], [560, 1.1], [616, 0.85]], 360, C.pine)}
+  <path fill="${C.grass}" d="M0 348h640v30H0z"/>${road(640, 360, 100)}${car(130, 424, 1.45, "car")}`);
+export const spotHouse = () => panel(
+  `<circle cx="102" cy="96" r="42" fill="${C.sun}"/>${cloud(500, 110, 1.1)}
+  ${hills(640, 320, 80, C.hillFar, 700)}${forest([[26, 1.1], [90, 0.85], [566, 1.2], [618, 0.9]], 392, C.pine)}
+  <path fill="${C.grass}" d="M0 384h640v76H0z"/><path fill="${C.wallShade}" d="M290 392h60l40 68H250z"/>
+  ${house(152, 394, 1.12)}${fence(-6, 412, 9)}${fence(478, 412, 9)}${bush(176, 404, 0.8)}${bush(468, 404, 0.8)}`);
+export const spotShop = () => panel(
+  `<circle cx="548" cy="84" r="38" fill="${C.sun}"/>${cloud(112, 110, 1)}
+  ${hills(640, 330, 80, C.hillFar, 700)}${tree(66, 392, 1.5)}${pine(590, 392, 1.3)}
+  <path fill="${C.grass}" d="M0 384h640v20H0z"/><path fill="${C.grey}" d="M0 394h640v66H0z"/><path fill="${C.road}" d="M0 430h640v30H0z"/>
+  ${shop(146, 396, 1.18)}${lamp(538, 398, 1.15)}`);
+export const spotDesk = () => panel(
+  `<path fill="${C.wall}" d="M0 0h640v460H0z"/><path fill="${C.ink}" d="M330 44h256v220H330z"/><path fill="${C.sky}" d="M340 54h236v200H340z"/>
+  <circle cx="524" cy="100" r="24" fill="${C.sun}"/><path fill="${C.hillFar}" d="M340 210q60-50 120-10t116-14v68H340z"/>
+  ${pine(376, 254, 0.75)}${pine(414, 254, 0.95)}${pine(548, 254, 0.8)}${at(436, 254, 0.3, `<path fill="${C.wall}" d="M20-140 150-250 280-140V0H20z"/><path fill="${C.roof}" d="M150-272 306-140l-15 17L150-242 9-123l-15-17z"/><path fill="${C.ink}" d="M124 0v-90h52V0z"/>`)}
+  <path fill="${C.ink}" d="M454 54h8v200h-8z"/><path fill="${C.wallShade}" d="M318 262h280v14H318z"/>
+  <path fill="${C.wood}" d="M60 168h200v12H60z"/><path fill="${C.roof}" d="M78 92h28v76H78z"/><path fill="${C.pine}" d="M110 80h24v88h-24z"/><path fill="${C.sun}" d="M138 98h30v70h-30z"/><path fill="#2f6f7a" d="M172 86h22v82h-22z"/><path fill="${C.wall}" d="M84 104h16v5H84zM116 94h12v5h-12zM144 112h18v5h-18z"/>
+  <path fill="${C.grass}" d="M232 168c-26-20-22-50-6-64 14 16 14 42 6 64zM232 168c-2-26 10-42 24-46 2 20-6 38-24 46z"/><path fill="${C.roof}" d="M214 146h34l-5 22h-24z"/>
+  <path fill="${C.wood}" d="M0 372h640v88H0z"/><path fill="#a8714e" d="M0 360h640v18H0z"/>
+  <path fill="${C.ink}" d="M206 224h196a10 10 0 0 1 10 10v118H196V234a10 10 0 0 1 10-10z"/><path fill="${C.glassLight}" d="M206 234h196v108H206z"/><path fill="${C.grey}" d="M176 350h256l10 12H166z"/>
+  <path fill="${C.sun}" d="M222 250h70v10h-70z"/><path fill="${C.ink}" d="M222 272h120v6H222zM222 288h96v6h-96zM222 304h110v6H222z"/><circle cx="370" cy="268" r="16" fill="${C.roof}"/>
+  <path fill="#ffffff" d="m466 352 100-6 8 14H458z"/><path fill="${C.roof}" d="M92 316h54v44H92z"/><path fill="none" stroke="${C.roof}" stroke-width="8" d="M92 326c-24 0-24 26 0 26"/>
+  <path fill="${C.ink}" d="M478 340h66a6 6 0 0 1 6 6v4h-78v-4a6 6 0 0 1 6-6z"/>`);
+export { C };
