@@ -6,11 +6,12 @@ export const services = [
     slug: "ubezpieczenia-komunikacyjne",
     nav: "Auto",
     name: "Ubezpieczenia komunikacyjne",
-    title: "Ubezpieczenie OC i AC Strzebiń, Koszęcin | Anna Błaszczyk-Feliks",
+    title: "OC i AC Strzebiń, Koszęcin, Kalety | Anna Błaszczyk-Feliks",
     description:
-      "Ubezpieczenia komunikacyjne OC i AC w Strzebiniu, z dojazdem i online. Zadzwoń po wycenę: 604 363 681.",
+      "Ubezpieczenie samochodu OC i AC w Strzebiniu, Koszęcinie, Kaletach i okolicy. Porównanie ofert, wycena przez telefon: 604 363 681.",
     h1: "Ubezpieczenie samochodu: OC i AC",
     lead: "Podajesz dane auta i kierowcy, a ja sprawdzam oferty i mówię, czym naprawdę się różnią. Wycenę możesz dostać przez telefon, bez wizyty w biurze.",
+    local: "Ubezpieczam kierowców ze Strzebinia, Koszęcina, Kalet i okolicy.",
     teaser: "OC i AC dla Twojego samochodu. Sprawdzam oferty i tłumaczę różnice, także te poza ceną.",
     art: spotCar,
     blocks: [
@@ -35,11 +36,12 @@ export const services = [
     slug: "ubezpieczenia-majatkowe",
     nav: "Dom",
     name: "Ubezpieczenia majątkowe",
-    title: "Ubezpieczenie domu i mieszkania Strzebiń | Anna Błaszczyk-Feliks",
+    title: "Ubezpieczenie domu Strzebiń, Koszęcin, Kalety | Błaszczyk-Feliks",
     description:
-      "Ubezpieczenie domu i mieszkania w Strzebiniu i okolicy. Wariant dobrany do Twojej nieruchomości. Zadzwoń: 604 363 681.",
+      "Ubezpieczenie domu i mieszkania w Strzebiniu, Koszęcinie, Kaletach i okolicy. Wariant dobrany do nieruchomości. Zadzwoń: 604 363 681.",
     h1: "Ubezpieczenie domu i mieszkania",
     lead: "Dom ubezpiecza się na wypadek zdarzeń, na które nie masz wpływu. Pomogę ustalić, co warto objąć ochroną i na jaką kwotę, żeby odszkodowanie wystarczyło na naprawę.",
+    local: "Ubezpieczam domy i mieszkania w Strzebiniu, Koszęcinie, Kaletach i okolicy.",
     teaser: "Ochrona domu i mieszkania na wypadek zdarzeń losowych, w wariancie dobranym do nieruchomości.",
     art: spotHouse,
     blocks: [
@@ -64,11 +66,12 @@ export const services = [
     slug: "ubezpieczenia-dla-firm",
     nav: "Firma",
     name: "Ubezpieczenia dla firm",
-    title: "Ubezpieczenia dla firm i JDG Strzebiń | Anna Błaszczyk-Feliks",
+    title: "Ubezpieczenia dla firm, Strzebiń i okolice | Anna Błaszczyk-Feliks",
     description:
-      "Ubezpieczenia dla firm i jednoosobowych działalności, także z branży IT. Indywidualna propozycja. Zadzwoń: 604 363 681.",
+      "Ubezpieczenia dla firm i jednoosobowych działalności w Strzebiniu, Koszęcinie, Kaletach i okolicy, także dla branży IT. Zadzwoń: 604 363 681.",
     h1: "Ubezpieczenia dla firm i jednoosobowych działalności",
     lead: "Warsztat, sklep i programista na własnej działalności potrzebują czegoś zupełnie innego. Zaczynamy od rozmowy o tym, co robisz, i na tej podstawie przygotowuję propozycję.",
+    local: "Ubezpieczam firmy w Strzebiniu, Koszęcinie, Kaletach i okolicy.",
     teaser: "Dla przedsiębiorstw i jednoosobowych działalności, także z branży IT. Każda propozycja jest indywidualna.",
     art: spotShop,
     blocks: [

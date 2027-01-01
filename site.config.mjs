@@ -31,6 +31,7 @@ export default {
   nip: null, // np. "123-456-78-90"
   rau: null, // numer w rejestrze agentów ubezpieczeniowych KNF
   insurers: [], // nazwy towarzystw, np. ["Towarzystwo A", "Towarzystwo B"]
+  googleProfile: null, // link do wizytówki Anny w Mapach Google
   photo: null, // np. "/anna.jpg", plik wgrany do katalogu static/
   reviews: [], // prawdziwe opinie: [{ text: "…", author: "Imię" }]
 };

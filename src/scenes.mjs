@@ -125,4 +125,28 @@ export const spotDesk = () => panel(
   <path fill="${C.sun}" d="M222 250h70v10h-70z"/><path fill="${C.ink}" d="M222 272h120v6H222zM222 288h96v6h-96zM222 304h110v6H222z"/><circle cx="370" cy="268" r="16" fill="${C.roof}"/>
   <path fill="#ffffff" d="m466 352 100-6 8 14H458z"/><path fill="${C.roof}" d="M92 316h54v44H92z"/><path fill="none" stroke="${C.roof}" stroke-width="8" d="M92 326c-24 0-24 26 0 26"/>
   <path fill="${C.ink}" d="M478 340h66a6 6 0 0 1 6 6v4h-78v-4a6 6 0 0 1 6-6z"/>`);
+
+// Mapka okolicy z prawdziwych współrzędnych, w skali 17 px na kilometr.
+const OFFICE = { lat: 50.612994, lng: 18.896211 };
+export const areaMap = (towns, active) => {
+  const k = 17, ox = 360, oy = 232;
+  const pos = (t) => [ox + (t.lng - OFFICE.lng) * 70.6 * k, oy - (t.lat - OFFICE.lat) * 111.2 * k].map(Math.round);
+  const ring = (km) => `<circle cx="${ox}" cy="${oy}" r="${km * k}" fill="none" stroke="#9cc7cf" stroke-width="2" stroke-dasharray="3 9" stroke-linecap="round"/>`;
+  // [przesunięcie etykiety x, y, wyrównanie]
+  const label = { koszecin: [-18, 34, "end"], kalety: [-22, 10, "end"], boronow: [20, 2, "start"], wozniki: [48, 44, "end"], lubliniec: [-12, -24, "start"] };
+  const line = (t) => { const [x, y] = pos(t); const on = t.id === active; return `<path d="M${ox} ${oy}L${x} ${y}" stroke="${on ? C.roof : "#7fb3bd"}" stroke-width="${on ? 7 : 4}" stroke-linecap="round"/>`; };
+  const dot = (t) => {
+    const [x, y] = pos(t), on = t.id === active, [dx, dy, a] = label[t.id];
+    return `<circle cx="${x}" cy="${y}" r="${on ? 15 : 11}" fill="${on ? C.roof : C.ink}" stroke="#fff" stroke-width="4"/>` +
+      `<text class="map-t" x="${x + dx}" y="${y + dy}" text-anchor="${a}"><tspan class="map-n">${t.name}</tspan><tspan class="map-k" dx="8">${t.km} km</tspan></text>`;
+  };
+  const trees = [[36, 318, 0.5], [74, 330, 0.62], [112, 318, 0.45], [150, 428, 0.5], [188, 440, 0.6], [226, 428, 0.45], [572, 142, 0.5], [608, 154, 0.62], [452, 436, 0.5], [488, 446, 0.58], [600, 440, 0.5], [34, 436, 0.5], [404, 78, 0.38], [428, 84, 0.46]];
+  const body = `<path fill="${C.sky}" d="M0 0h640v460H0z"/><path fill="${C.hillFar}" d="M0 330q120-70 260-20t380-30v180H0z"/>${ring(5)}${ring(10)}${ring(15)}
+  ${trees.map(([x, y, s]) => pine(x, y, s, C.pineLight)).join("")}
+  ${towns.map(line).join("")}${towns.map(dot).join("")}
+  <g transform="translate(${ox - 33} ${oy + 22}) scale(.22)"><path fill="${C.roofDark}" d="M214-262h34v76h-34z"/><path fill="${C.wall}" d="M20-140 150-250 280-140V0H20z"/><path fill="${C.roof}" d="M150-280 316-140l-22 26L150-234 6-114l-22-26z"/><path fill="${C.ink}" d="M112 0v-96h76V0z"/></g>
+  <text class="map-t map-home" x="${ox + 40}" y="${oy - 4}">Strzebiń</text>`;
+  const alt = `Schemat okolicy, biuro w Strzebiniu w środku. ${towns.map((t) => `${t.name}: około ${t.km} km`).join(", ")}.`;
+  return `<svg class="spot map" viewBox="0 0 640 460" width="640" height="460" role="img" aria-label="${alt}">${body}</svg>`;
+};
 export { C };

@@ -21,9 +21,9 @@ for (const f of ["style.css", "site.js"]) {
   writeFileSync(join(out, names[f]), buf);
 }
 
-// Jednoliterowe spójniki i przyimki nie zostają na końcu wiersza.
+// Jednoliterowe spójniki i przyimki nie zostają na końcu wiersza, a liczba nie odrywa się od jednostki.
 const orphans = (html) =>
-  html.replace(/>[^<]+</g, (t) => t.replace(/(^|[\s>(„])([aiouwzAIOUWZ]) (?=\S)/g, "$1$2\u00a0"));
+  html.replace(/>[^<]+</g, (t) => t.replace(/(^|[\s>(„])([aiouwzAIOUWZ]) (?=\S)/g, "$1$2\u00a0").replace(/(\d) (?=km\b)/g, "$1\u00a0"));
 
 for (const p of pages) {
   const file = join(out, p.file ?? join(p.path, "index.html"));
@@ -38,6 +38,6 @@ writeFileSync(join(out, "robots.txt"), `User-agent: *\nAllow: /\n\nSitemap: ${ur
 
 console.log(`Zbudowano ${pages.length} stron w dist/ dla ${c.siteUrl}`);
 const missing = Object.entries({
-  nip: "NIP", rau: "numer w rejestrze agentów KNF", insurers: "lista towarzystw", photo: "zdjęcie Anny", reviews: "opinie klientów",
+  nip: "NIP", rau: "numer w rejestrze agentów KNF", insurers: "lista towarzystw", googleProfile: "link do wizytówki Google", photo: "zdjęcie Anny", reviews: "opinie klientów",
 }).filter(([k]) => !c[k] || c[k].length === 0).map(([k, v]) => `  - ${v} (${k})`);
 if (missing.length) console.log(`DO UZUPEŁNIENIA w site.config.mjs:\n${missing.join("\n")}`);

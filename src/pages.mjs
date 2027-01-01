@@ -1,7 +1,8 @@
 import c from "../site.config.mjs";
 import { heroWide, heroNarrow, spotDesk } from "./scenes.mjs";
 import { services } from "./services.mjs";
-import { callBtn, faqHtml, faqLd, hoursHtml, mailto, mapUrl, phone, tel, url } from "./layout.mjs";
+import { around, map, townPages, towns } from "./area.mjs";
+import { callBtn, city, faqHtml, faqLd, hoursHtml, mailto, mapUrl, phone, tel, url } from "./layout.mjs";
 
 const years = "od 1994 roku".replace("1994", c.since);
 
@@ -26,19 +27,21 @@ const contactBand = (h = "Porozmawiajmy o Twoim ubezpieczeniu") => `<section cla
 <p><a class="link" href="${mailto()}">${c.email}</a></p>
 <p>Nie możesz teraz rozmawiać? <a class="link" href="${c.contactForm}" rel="noopener">Zostaw numer w formularzu</a>.</p></div>
 <div><h3>Biuro w Strzebiniu</h3><p>${c.street}<br>${c.postalCode} ${c.city}</p>${hoursHtml}
-<p><a class="link" href="${mapUrl}" rel="noopener">Wyznacz trasę w Mapach Google</a></p></div>
+<p><a class="link" href="${mapUrl}" rel="noopener">Wyznacz trasę w Mapach Google</a></p>${c.googleProfile ? `<p><a class="link" href="${c.googleProfile}" rel="noopener">Zobacz wizytówkę i opinie w Google</a></p>` : ""}</div>
 </div></section>`;
 
 const reviews = c.reviews.length ? `<section class="wrap sec"><h2>Opinie klientów</h2><div class="reviews">${c.reviews
   .map((r) => `<figure><blockquote>${r.text}</blockquote><figcaption>${r.author}</figcaption></figure>`).join("")}</div></section>` : "";
 
+const townLinks = `<ul class="towns">${towns.map((t) => `<li><a class="link" href="${t.href}">Ubezpieczenia ${t.at}</a></li>`).join("")}</ul>`;
+
 const home = {
   path: "/",
-  title: `Ubezpieczenia Strzebiń: auto, dom, firma | ${c.name}`,
-  description: `Multiagencja ubezpieczeniowa w Strzebiniu. OC i AC, dom, mieszkanie, firma. W biurze, z dojazdem i online. Zadzwoń: ${c.phone}.`,
-  ld: [faqLd(homeFaq), { "@type": "WebSite", url: url("/"), name: c.business, inLanguage: "pl-PL" }],
+  title: `Ubezpieczenia Strzebiń, Koszęcin, Kalety | ${c.name}`,
+  description: `Agentka ubezpieczeniowa w Strzebiniu, Koszęcinie, Kaletach i okolicy. OC i AC, dom, firma. W biurze, z dojazdem i online. Zadzwoń: ${c.phone}.`,
+  ld: [faqLd(homeFaq), { "@type": "WebSite", url: url("/"), name: c.business, alternateName: c.name, inLanguage: "pl-PL" }],
   body: `<section class="hero"><div class="wrap hero-in">
-<h1>Ubezpieczenia auta, domu i firmy u jednej osoby</h1>
+<h1>Ubezpieczenia auta, domu i firmy w Strzebiniu i okolicy</h1>
 <div class="hero-side"><p class="lead">Nazywam się ${c.name} i zajmuję się ubezpieczeniami ${years}. Porównam dla Ciebie oferty wielu towarzystw i powiem po ludzku, co z nich wynika.</p>
 <p class="cta">${callBtn()}<a class="link" href="#prep-h">Co przygotować do wyceny</a></p></div>
 </div><div class="stage">${heroWide()}${heroNarrow()}</div></section>
@@ -54,6 +57,9 @@ ${services.map((s) => `<article><h2><a href="/${s.slug}/">${s.name}</a></h2><p>$
 </div></section>
 ${prepare}
 ${reviews}
+<section class="wrap sec area" aria-labelledby="okolica-h"><div><h2 id="okolica-h">Koszęcin, Kalety i cała okolica</h2>
+<p>Biuro mam w Strzebiniu, ale nie musisz do niego jechać. Dojeżdżam do klientów w okolicznych miejscowościach, a resztę załatwiamy przez telefon.</p>${townLinks}</div>
+<div>${map()}</div></section>
 <section class="wrap sec split"><h2>Częste pytania</h2>${faqHtml(homeFaq)}</section>
 ${contactBand()}`,
 };
@@ -62,35 +68,66 @@ const servicePages = services.map((s) => ({
   path: `/${s.slug}/`,
   title: s.title,
   description: s.description,
-  crumbs: s.name,
-  ld: [{ "@type": "Service", name: s.name, serviceType: s.name, url: url(`/${s.slug}/`), description: s.description, provider: { "@id": url("/#agencja") } }, faqLd(s.faq)],
+  crumbs: [[s.name, `/${s.slug}/`]],
+  ld: [{ "@type": "Service", name: s.name, serviceType: s.name, url: url(`/${s.slug}/`), description: s.description, provider: { "@id": url("/#agencja") }, areaServed: [{ "@type": "City", name: c.city }, ...towns.map(city)] }, faqLd(s.faq)],
   body: `<section class="phero"><div class="wrap phero-in"><div>
-<h1>${s.h1}</h1><p class="lead">${s.lead}</p><p class="cta">${callBtn()}<a class="link" href="${mailto(`Wycena: ${s.name.toLowerCase()}`, s.mail)}">Napisz e-mail</a></p></div>
+<h1>${s.h1}</h1><p class="lead">${s.lead}</p><p>${s.local}</p><p class="cta">${callBtn()}<a class="link" href="${mailto(`Wycena: ${s.name.toLowerCase()}`, s.mail)}">Napisz e-mail</a></p></div>
 <div class="phero-art">${s.art()}</div></div></section>
 <section class="wrap sec two">${s.blocks.map(([h, t]) => `<div><h2>${h}</h2><p>${t}</p></div>`).join("")}</section>
 <section class="wrap sec split"><h2>${s.askTitle}</h2><dl class="ask">${s.ask.map(([h, t]) => `<div><dt>${h}</dt><dd>${t}</dd></div>`).join("")}</dl></section>
 <section class="prep" aria-labelledby="prep-h"><div class="wrap prep-in"><div><h2 id="prep-h">Co przygotować do wyceny</h2><p>Jeśli czegoś nie masz pod ręką, i tak zadzwoń. Ustalimy to po drodze.</p></div>
 <div class="sheet"><ul>${s.prepare.map((p) => `<li>${p}</li>`).join("")}</ul></div></div></section>
 <section class="wrap sec split"><h2>Częste pytania</h2>${faqHtml(s.faq)}</section>
-<section class="wrap sec more"><h2>Zobacz też</h2><p>${services.filter((o) => o !== s).map((o) => `<a class="link" href="/${o.slug}/">${o.name}</a>`).join("")}</p></section>
+<section class="wrap sec more"><h2>Zobacz też</h2><p>${services.filter((o) => o !== s).map((o) => `<a class="link" href="/${o.slug}/">${o.name}</a>`).join("")}${townPages.map((t) => `<a class="link" href="/${t.slug}/">Ubezpieczenia ${t.town.at}</a>`).join("")}<a class="link" href="/${around.slug}/">Boronów, Woźniki, Lubliniec</a></p></section>
 ${contactBand("Zadzwoń po wycenę")}`,
 }));
+
+const block = (s) => `<div${s.town ? ` id="${s.town.id}"` : ""}><h2>${s.h}</h2>${s.p.map((t) => `<p>${t}</p>`).join("")}${s.link ? `<p><a class="link" href="${s.link[0]}">${s.link[1]}</a></p>` : ""}</div>`;
+const placeHero = (p, active) => `<section class="phero"><div class="wrap phero-in"><div>
+<h1>${p.h1}</h1><p class="lead">${p.lead}</p><p class="cta">${callBtn()}<a class="link" href="${mailto()}">Napisz e-mail</a></p></div>
+<div class="phero-art">${map(active)}</div></div></section>`;
+const areaCrumb = ["Okolica", `/${around.slug}/`];
+
+const areaPages = townPages.map((p) => ({
+  path: `/${p.slug}/`,
+  title: p.title,
+  description: p.description,
+  crumbs: [areaCrumb, [p.town.name, `/${p.slug}/`]],
+  ld: [{ "@type": "Service", name: p.h1, serviceType: "Pośrednictwo ubezpieczeniowe", url: url(`/${p.slug}/`), description: p.description, provider: { "@id": url("/#agencja") }, areaServed: city(p.town) }, faqLd(p.faq)],
+  body: `${placeHero(p, p.town.id)}
+<section class="wrap sec flow">${p.sections.map(block).join("")}</section>
+<section class="wrap sec split"><h2>Częste pytania</h2>${faqHtml(p.faq)}</section>
+<section class="wrap sec more"><h2>Co ubezpieczam</h2><p>${services.map((s) => `<a class="link" href="/${s.slug}/">${s.name}</a>`).join("")}<a class="link" href="/${around.slug}/">Inne miejscowości w okolicy</a></p></section>
+${contactBand("Zadzwoń po wycenę")}`,
+}));
+
+const aroundPage = {
+  path: `/${around.slug}/`,
+  title: around.title,
+  description: around.description,
+  crumbs: [areaCrumb],
+  ld: [{ "@type": "Service", name: around.h1, serviceType: "Pośrednictwo ubezpieczeniowe", url: url(`/${around.slug}/`), description: around.description, provider: { "@id": url("/#agencja") }, areaServed: towns.map(city) }],
+  body: `${placeHero(around)}
+<section class="wrap sec two near">${townPages.map((t) => `<div><h2><a href="/${t.slug}/">${t.town.name}</a></h2><p>${t.teaser}</p><span class="link" aria-hidden="true">Ubezpieczenia ${t.town.at}</span></div>`).join("")}</section>
+<section class="wrap sec flow">${around.sections.map(block).join("")}</section>
+${contactBand("Zadzwoń, ustalimy spotkanie")}`,
+};
 
 const contact = {
   path: "/kontakt/",
   title: `Kontakt: agentka ubezpieczeniowa Strzebiń | ${c.name}`,
   description: `${c.street}, ${c.postalCode} ${c.city}. Telefon ${c.phone}, e-mail ${c.email}. Biuro czynne od poniedziałku do soboty.`,
-  crumbs: "Kontakt",
+  crumbs: [["Kontakt", "/kontakt/"]],
   body: `<section class="wrap plain"><h1>Kontakt</h1><p class="lead">Najszybciej dogadamy się przez telefon. Przed wizytą w biurze zadzwoń, żebym na pewno miała dla Ciebie czas.</p></section>
 ${contactBand("Zadzwoń, napisz albo umów wizytę")}
-<section class="wrap sec split"><h2>Dojazd i okolica</h2><div><p>Biuro jest w Strzebiniu, w gminie Koszęcin, w powiecie lublinieckim. Z dojazdem do klienta umawiam się telefonicznie. Jeśli mieszkasz dalej, wszystko załatwimy zdalnie.</p></div></section>`,
+<section class="wrap sec split"><h2>Dojazd i okolica</h2><div><p>Biuro jest w Strzebiniu, w gminie Koszęcin, w powiecie lublinieckim. Z dojazdem do klienta umawiam się telefonicznie. Jeśli mieszkasz dalej, wszystko załatwimy zdalnie.</p>${townLinks}</div></section>`,
 };
 
 const privacy = {
   path: "/polityka-prywatnosci/",
   title: `Polityka prywatności | ${c.name}`,
   description: `Jak ${c.business} przetwarza dane osób, które kontaktują się przez stronę.`,
-  crumbs: "Polityka prywatności",
+  crumbs: [["Polityka prywatności", "/polityka-prywatnosci/"]],
   body: `<article class="wrap plain prose"><h1>Polityka prywatności</h1>
 <h2>Kto odpowiada za Twoje dane</h2><p>Administratorem danych jest ${c.name}, ${c.street}, ${c.postalCode} ${c.city}${c.nip ? `, NIP ${c.nip}` : ""}. W sprawach danych napisz na <a href="${mailto()}">${c.email}</a> lub zadzwoń: ${phone}.</p>
 <h2>Co zbiera ta strona</h2><p>Strona nie używa plików cookie, narzędzi analitycznych ani reklamowych i nie ma własnego formularza. Hostingiem zajmuje się Cloudflare, które przetwarza dane techniczne połączenia, takie jak adres IP, żeby dostarczyć stronę i chronić ją przed atakami.</p>
@@ -108,4 +145,4 @@ const notFound = {
   body: `<section class="wrap plain"><h1>Nie ma takiej strony</h1><p class="lead">Adres mógł się zmienić. Wróć na <a class="link" href="/">stronę główną</a> albo po prostu zadzwoń.</p><p class="cta">${callBtn()}</p></section>`,
 };
 
-export const pages = [home, ...servicePages, contact, privacy, notFound];
+export const pages = [home, ...servicePages, aroundPage, ...areaPages, contact, privacy, notFound];
