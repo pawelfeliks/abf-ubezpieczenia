@@ -1,5 +1,6 @@
 import c from "../site.config.mjs";
 import { services } from "./services.mjs";
+import { around, farTowns, towns } from "./area.mjs";
 
 export const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 export const url = (path) => c.siteUrl.replace(/\/$/, "") + path;
@@ -27,6 +28,7 @@ export const hoursHtml = `<dl class="hours">${c.hours
   .join("")}</dl>`;
 
 const days = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+export const city = (t) => ({ "@type": "City", name: t.name, ...(t.wiki && { sameAs: t.wiki }) });
 const agencyLd = () => ({
   "@type": "InsuranceAgency",
   "@id": url("/#agencja"),
@@ -41,19 +43,31 @@ const agencyLd = () => ({
   openingHoursSpecification: c.hours.filter((h) => h.open).map((h) => ({
     "@type": "OpeningHoursSpecification", dayOfWeek: h.days.map((d) => days[d]), opens: h.open, closes: h.close,
   })),
-  areaServed: [{ "@type": "AdministrativeArea", name: "powiat lubliniecki" }, { "@type": "Country", name: "Polska" }],
+  hasMap: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${c.street}, ${c.postalCode} ${c.city}`)}`,
+  areaServed: [{ "@type": "City", name: c.city, sameAs: "https://en.wikipedia.org/wiki/Strzebi%C5%84" }, ...[...towns, ...farTowns].map(city), { "@type": "GeoCircle", geoMidpoint: { "@type": "GeoCoordinates", latitude: c.geo.lat, longitude: c.geo.lng }, geoRadius: c.travelKm * 1000 }],
+  hasOfferCatalog: {
+    "@type": "OfferCatalog",
+    name: "Ubezpieczenia",
+    itemListElement: services.map((s) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: s.name, url: url(`/${s.slug}/`) } })),
+  },
   employee: { "@type": "Person", name: c.name, jobTitle: "Agentka ubezpieczeniowa" },
-  sameAs: [c.facebook],
+  sameAs: [c.facebook, c.googleProfile].filter(Boolean),
 });
 
 export function layout({ path, title, description, body, ld = [], crumbs, noindex, asset }) {
-  const nav = [...services.map((s) => [`/${s.slug}/`, s.nav]), ["/#o-mnie", "O mnie"], ["/kontakt/", "Kontakt"]];
-  const links = nav.map(([h, t]) => `<a href="${h}"${h === path ? ' aria-current="page"' : ""}>${t}</a>`).join("");
+  const link = ([h, t]) => `<a href="${h}"${h === path ? ' aria-current="page"' : ""}>${t}</a>`;
+  const offer = services.map((s) => link([`/${s.slug}/`, s.name])).join("");
+  const rest = [[`/${around.slug}/`, "Okolica"], ["/#o-mnie", "O mnie"], ["/kontakt/", "Kontakt"]].map(link).join("");
+  const inOffer = services.some((s) => `/${s.slug}/` === path);
   const graph = [agencyLd(), ...ld];
-  if (crumbs) graph.push({
+  const trail = crumbs && [["Strona główna", "/"], ...crumbs];
+  if (trail) graph.push({
     "@type": "BreadcrumbList",
-    itemListElement: [["Strona główna", "/"], [crumbs, path]].map(([name, p], i) => ({ "@type": "ListItem", position: i + 1, name, item: url(p) })),
+    itemListElement: trail.map(([name, p], i) => ({ "@type": "ListItem", position: i + 1, name, item: url(p) })),
   });
+  const trailHtml = trail
+    ? `<nav class="crumbs" aria-label="Jesteś tutaj"><ol class="wrap">${trail.map(([name, p]) => `<li>${p === path ? `<span aria-current="page">${name}</span>` : `<a href="${p}">${name}</a>`}</li>`).join("")}</ol></nav>\n`
+    : "";
   return `<!doctype html>
 <html lang="pl">
 <head>
@@ -86,18 +100,19 @@ ${noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" hr
 <a class="skip" href="#tresc">Przejdź do treści</a>
 <header class="top"><div class="wrap top-in">
 <a class="brand" href="/"><strong>${c.name}</strong><span>ubezpieczenia</span></a>
-<nav class="nav" aria-label="Główna">${links}</nav>
+<nav class="nav" aria-label="Główna"><details class="drop${inOffer ? " on" : ""}"><summary>Oferta</summary><div>${offer}</div></details>${rest}</nav>
 ${callShort}
-<details class="menu"><summary>Menu</summary><nav aria-label="Menu mobilne">${links}</nav></details>
+<details class="menu"><summary>Menu</summary><nav aria-label="Menu mobilne">${offer}${rest}</nav></details>
 </div></header>
 <main id="tresc">
-${body}
+${trailHtml}${body}
 </main>
 <footer class="foot"><div class="wrap">
 <div class="foot-grid">
 <div><p class="foot-name">${c.business}</p><p>${c.street}<br>${c.postalCode} ${c.city}</p>${c.nip ? `<p>NIP: ${c.nip}</p>` : ""}${c.rau ? `<p>Nr w rejestrze agentów (KNF): ${c.rau}</p>` : ""}</div>
 <div><p><a href="${tel}">${phone}</a><br><a href="${mailto()}">${c.email}</a><br><a href="${c.facebook}" rel="noopener">Facebook</a></p></div>
 <nav aria-label="Oferta">${services.map((s) => `<a href="/${s.slug}/">${s.name}</a>`).join("")}<a href="/polityka-prywatnosci/">Polityka prywatności</a></nav>
+<nav aria-label="Okolica">${towns.map((t) => `<a href="${t.href}">Ubezpieczenia ${t.name}</a>`).join("")}</nav>
 </div>
 <p class="small">Treści na stronie mają charakter informacyjny i nie stanowią oferty w rozumieniu Kodeksu cywilnego. O zakresie ochrony decydują umowa i ogólne warunki ubezpieczenia (OWU) danego towarzystwa.</p>
 </div></footer>

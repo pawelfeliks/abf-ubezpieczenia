@@ -6,6 +6,7 @@ const out = new URL("./dist/", import.meta.url).pathname;
 const files = readdirSync(out, { recursive: true }).filter((f) => f.endsWith(".html"));
 const errors = [];
 const seen = { title: new Map(), description: new Map() };
+const linked = new Set();
 const read = (f) => readFileSync(join(out, f), "utf8");
 const ids = (html) => new Set([...html.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]));
 
@@ -30,15 +31,22 @@ for (const f of files) {
   for (const [, ld] of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
     try { JSON.parse(ld); } catch (e) { fail(`błędne JSON-LD: ${e.message}`); }
   }
-  if (/undefined|\[object Object\]|>null</.test(html.replace(/<script[\s\S]*?<\/script>/g, ""))) fail("w treści został undefined, null albo [object Object]");
+  if (/undefined|\[object Object\]|\bnull\b/.test(html.replace(/<script[\s\S]*?<\/script>/g, ""))) fail("w treści został undefined, null albo [object Object]");
 
   for (const [, raw] of html.matchAll(/\s(?:href|src)="(\/[^"]*|#[^"]*)"/g)) {
     const [path, hash] = raw.split("#");
+    if (path.endsWith("/") && join(path, "index.html").slice(1) !== f) linked.add(path);
     let target = path ? join(out, path) : join(out, f);
     if (existsSync(target) && statSync(target).isDirectory()) target = join(target, "index.html");
     if (!existsSync(target)) fail(`martwy link ${raw}`);
     else if (hash && !ids(readFileSync(target, "utf8")).has(hash)) fail(`brak kotwicy ${raw}`);
   }
+}
+
+// Każda strona z sitemap.xml musi mieć link z innej strony, inaczej Google trudniej ją znajdzie.
+for (const [, loc] of readFileSync(join(out, "sitemap.xml"), "utf8").matchAll(/<loc>([^<]+)<\/loc>/g)) {
+  const path = new URL(loc).pathname;
+  if (!linked.has(path)) errors.push(`${path}: żadna inna strona do niej nie linkuje`);
 }
 
 if (errors.length) {
