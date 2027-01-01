@@ -31,7 +31,7 @@ for (const f of files) {
   for (const [, ld] of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
     try { JSON.parse(ld); } catch (e) { fail(`błędne JSON-LD: ${e.message}`); }
   }
-  if (/undefined|\[object Object\]|>null</.test(html.replace(/<script[\s\S]*?<\/script>/g, ""))) fail("w treści został undefined, null albo [object Object]");
+  if (/undefined|\[object Object\]|\bnull\b/.test(html.replace(/<script[\s\S]*?<\/script>/g, ""))) fail("w treści został undefined, null albo [object Object]");
 
   for (const [, raw] of html.matchAll(/\s(?:href|src)="(\/[^"]*|#[^"]*)"/g)) {
     const [path, hash] = raw.split("#");

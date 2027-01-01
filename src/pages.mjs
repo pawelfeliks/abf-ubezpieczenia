@@ -1,22 +1,25 @@
 import c from "../site.config.mjs";
 import { heroWide, heroNarrow, spotDesk } from "./scenes.mjs";
 import { services } from "./services.mjs";
-import { around, map, townPages, towns } from "./area.mjs";
+import { around, farTowns, map, townPages, towns } from "./area.mjs";
 import { callBtn, city, faqHtml, faqLd, hoursHtml, mailto, mapUrl, phone, tel, url } from "./layout.mjs";
 
 const years = "od 1994 roku".replace("1994", c.since);
 
+const main = services.filter((s) => s.main), other = services.filter((s) => !s.main);
+const subject = (s) => `Wycena: ${s.name[0].toLowerCase()}${s.name.slice(1)}`;
+
 const prepare = `<section class="prep" aria-labelledby="prep-h"><div class="wrap prep-in">
 <div><h2 id="prep-h">Co przygotować do wyceny</h2>
-<p>Wystarczy, że będziesz mieć to pod ręką, gdy zadzwonisz. Jeśli czegoś brakuje, i tak zadzwoń, ustalimy to po drodze.</p></div>
+<p>Wystarczy, że będziesz mieć to pod ręką, gdy zadzwonisz. Jeśli czegoś brakuje, i tak zadzwoń, ustalimy to po drodze.</p><p>Listy do pozostałych ubezpieczeń są na ich stronach.</p></div>
 <div class="tabs" role="group" aria-labelledby="prep-h">
-${services.map((s, i) => `<input type="radio" name="prep" id="prep-${i}"${i ? "" : " checked"}><label for="prep-${i}">${s.nav}</label>`).join("")}
-${services.map((s, i) => `<div class="sheet sheet-${i}"><h3>${s.name}</h3><ul>${s.prepare.map((p) => `<li>${p}</li>`).join("")}</ul>
-<p class="sheet-cta"><a class="btn" href="${tel}">Zadzwoń</a><a class="link" href="${mailto(`Wycena: ${s.name.toLowerCase()}`, s.mail)}">Wyślij e-mail z gotowym szablonem</a></p></div>`).join("")}
+${main.map((s, i) => `<input type="radio" name="prep" id="prep-${i}"${i ? "" : " checked"}><label for="prep-${i}">${s.nav}</label>`).join("")}
+${main.map((s, i) => `<div class="sheet sheet-${i}"><h3>${s.name}</h3><ul>${s.prepare.map((p) => `<li>${p}</li>`).join("")}</ul>
+<p class="sheet-cta"><a class="btn" href="${tel}">Zadzwoń</a><a class="link" href="${mailto(subject(s), s.mail)}">Wyślij e-mail z gotowym szablonem</a></p></div>`).join("")}
 </div></div></section>`;
 
 const homeFaq = [
-  ["Czy muszę przyjeżdżać do biura?", "Nie. Ubezpieczenie możemy załatwić przez telefon lub online. Mogę też przyjechać do Ciebie. Jeśli wolisz porozmawiać na miejscu, zapraszam do biura w Strzebiniu."],
+  ["Czy muszę przyjeżdżać do biura?", `Nie. Ubezpieczenie możemy załatwić przez telefon lub online. Mogę też przyjechać do Ciebie, do ${c.travelKm} km od Strzebinia. Jeśli wolisz porozmawiać na miejscu, zapraszam do biura w Strzebiniu.`],
   ["Czym różni się multiagencja od agenta jednego towarzystwa?", "Agent jednego towarzystwa przedstawia tylko jego ofertę. Multiagencja współpracuje z wieloma, więc mogę porównać kilka propozycji i wskazać tę, która najlepiej pasuje do Twojej sytuacji."],
   ["Kiedy najlepiej się odezwać?", "Kilka tygodni przed końcem obecnej polisy. Jeśli sprawa jest pilna, na przykład właśnie kupujesz auto, po prostu zadzwoń."],
 ];
@@ -38,7 +41,7 @@ const townLinks = `<ul class="towns">${towns.map((t) => `<li><a class="link" hre
 const home = {
   path: "/",
   title: `Ubezpieczenia Strzebiń, Koszęcin, Kalety | ${c.name}`,
-  description: `Agentka ubezpieczeniowa w Strzebiniu, Koszęcinie, Kaletach i okolicy. OC i AC, dom, firma. W biurze, z dojazdem i online. Zadzwoń: ${c.phone}.`,
+  description: `Agentka ubezpieczeniowa w Strzebiniu, Koszęcinie, Kaletach i okolicy. Auto, dom, firma, życie, podróże. Dojazd do ${c.travelKm} km. Tel. ${c.phone}.`,
   ld: [faqLd(homeFaq), { "@type": "WebSite", url: url("/"), name: c.business, alternateName: c.name, inLanguage: "pl-PL" }],
   body: `<section class="hero"><div class="wrap hero-in">
 <h1>Ubezpieczenia auta, domu i firmy w Strzebiniu i okolicy</h1>
@@ -46,19 +49,22 @@ const home = {
 <p class="cta">${callBtn()}<a class="link" href="#prep-h">Co przygotować do wyceny</a></p></div>
 </div><div class="stage">${heroWide()}${heroNarrow()}</div></section>
 <section class="wrap offer" aria-label="Oferta">
-${services.map((s) => `<article><h2><a href="/${s.slug}/">${s.name}</a></h2><p>${s.teaser}</p><span class="link" aria-hidden="true">Zobacz szczegóły</span></article>`).join("")}
+${main.map((s) => `<article><h2><a href="/${s.slug}/">${s.name}</a></h2><p>${s.teaser}</p><span class="link" aria-hidden="true">Zobacz szczegóły</span></article>`).join("")}
+</section>
+<section class="wrap also" aria-label="Pozostałe ubezpieczenia">
+${other.map((s) => `<article>${s.art()}<div><h2><a href="/${s.slug}/">${s.name}</a></h2><p>${s.teaser}</p></div></article>`).join("")}
 </section>
 <section class="wrap about" id="o-mnie" aria-labelledby="o-mnie-h">
 <div class="about-art">${c.photo ? `<img src="${c.photo}" alt="${c.name}, agentka ubezpieczeniowa" loading="lazy" width="640" height="460">` : spotDesk()}</div>
 <div><h2 id="o-mnie-h">Ta sama agentka ${years}</h2>
 <p>Prowadzę własną firmę i zapraszam każdego, bez względu na sytuację majątkową i miejsce zamieszkania. Każdą propozycję przygotowuję indywidualnie, a wielu klientów wraca do mnie od lat.</p>
 <p>To multiagencja, więc współpracuję z wieloma towarzystwami, a nie z jednym. ${c.insurers.length ? `Są to między innymi: ${c.insurers.join(", ")}.` : ""}</p>
-<dl class="ways"><div><dt>W biurze</dt><dd>${c.street}, ${c.city}</dd></div><div><dt>U Ciebie</dt><dd>Dojeżdżam do klientów, termin ustalamy telefonicznie</dd></div><div><dt>Zdalnie</dt><dd>Przez telefon i online, z dowolnego miejsca</dd></div></dl>
+<dl class="ways"><div><dt>W biurze</dt><dd>${c.street}, ${c.city}</dd></div><div><dt>U Ciebie</dt><dd>Dojeżdżam do ${c.travelKm} km od Strzebinia, termin ustalamy telefonicznie</dd></div><div><dt>Zdalnie</dt><dd>Przez telefon i online, z dowolnego miejsca</dd></div></dl>
 </div></section>
 ${prepare}
 ${reviews}
 <section class="wrap sec area" aria-labelledby="okolica-h"><div><h2 id="okolica-h">Koszęcin, Kalety i cała okolica</h2>
-<p>Biuro mam w Strzebiniu, ale nie musisz do niego jechać. Dojeżdżam do klientów w okolicznych miejscowościach, a resztę załatwiamy przez telefon.</p>${townLinks}</div>
+<p>Biuro mam w Strzebiniu, ale nie musisz do niego jechać. Dojeżdżam do klientów w promieniu ${c.travelKm} km, a resztę załatwiamy przez telefon.</p>${townLinks}</div>
 <div>${map()}</div></section>
 <section class="wrap sec split"><h2>Częste pytania</h2>${faqHtml(homeFaq)}</section>
 ${contactBand()}`,
@@ -71,7 +77,7 @@ const servicePages = services.map((s) => ({
   crumbs: [[s.name, `/${s.slug}/`]],
   ld: [{ "@type": "Service", name: s.name, serviceType: s.name, url: url(`/${s.slug}/`), description: s.description, provider: { "@id": url("/#agencja") }, areaServed: [{ "@type": "City", name: c.city }, ...towns.map(city)] }, faqLd(s.faq)],
   body: `<section class="phero"><div class="wrap phero-in"><div>
-<h1>${s.h1}</h1><p class="lead">${s.lead}</p><p>${s.local}</p><p class="cta">${callBtn()}<a class="link" href="${mailto(`Wycena: ${s.name.toLowerCase()}`, s.mail)}">Napisz e-mail</a></p></div>
+<h1>${s.h1}</h1><p class="lead">${s.lead}</p><p>${s.local}</p><p class="cta">${callBtn()}<a class="link" href="${mailto(subject(s), s.mail)}">Napisz e-mail</a></p></div>
 <div class="phero-art">${s.art()}</div></div></section>
 <section class="wrap sec two">${s.blocks.map(([h, t]) => `<div><h2>${h}</h2><p>${t}</p></div>`).join("")}</section>
 <section class="wrap sec split"><h2>${s.askTitle}</h2><dl class="ask">${s.ask.map(([h, t]) => `<div><dt>${h}</dt><dd>${t}</dd></div>`).join("")}</dl></section>
@@ -106,7 +112,7 @@ const aroundPage = {
   title: around.title,
   description: around.description,
   crumbs: [areaCrumb],
-  ld: [{ "@type": "Service", name: around.h1, serviceType: "Pośrednictwo ubezpieczeniowe", url: url(`/${around.slug}/`), description: around.description, provider: { "@id": url("/#agencja") }, areaServed: towns.map(city) }],
+  ld: [{ "@type": "Service", name: around.h1, serviceType: "Pośrednictwo ubezpieczeniowe", url: url(`/${around.slug}/`), description: around.description, provider: { "@id": url("/#agencja") }, areaServed: [...towns, ...farTowns].map(city) }],
   body: `${placeHero(around)}
 <section class="wrap sec two near">${townPages.map((t) => `<div><h2><a href="/${t.slug}/">${t.town.name}</a></h2><p>${t.teaser}</p><span class="link" aria-hidden="true">Ubezpieczenia ${t.town.at}</span></div>`).join("")}</section>
 <section class="wrap sec flow">${around.sections.map(block).join("")}</section>
@@ -120,7 +126,7 @@ const contact = {
   crumbs: [["Kontakt", "/kontakt/"]],
   body: `<section class="wrap plain"><h1>Kontakt</h1><p class="lead">Najszybciej dogadamy się przez telefon. Przed wizytą w biurze zadzwoń, żebym na pewno miała dla Ciebie czas.</p></section>
 ${contactBand("Zadzwoń, napisz albo umów wizytę")}
-<section class="wrap sec split"><h2>Dojazd i okolica</h2><div><p>Biuro jest w Strzebiniu, w gminie Koszęcin, w powiecie lublinieckim. Z dojazdem do klienta umawiam się telefonicznie. Jeśli mieszkasz dalej, wszystko załatwimy zdalnie.</p>${townLinks}</div></section>`,
+<section class="wrap sec split"><h2>Dojazd i okolica</h2><div><p>Biuro jest w Strzebiniu, w gminie Koszęcin, w powiecie lublinieckim. Do klientów dojeżdżam w promieniu ${c.travelKm} km, termin ustalamy telefonicznie. Jeśli mieszkasz dalej, wszystko załatwimy zdalnie.</p>${townLinks}</div></section>`,
 };
 
 const privacy = {

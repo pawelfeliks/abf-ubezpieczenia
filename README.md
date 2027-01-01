@@ -2,6 +2,19 @@
 
 Statyczna strona agentki ubezpieczeniowej, przygotowana do publikacji na Cloudflare Pages. Bez frameworka i bez zależności: `build.mjs` składa gotowe pliki HTML w katalogu `dist/`.
 
+## Jedna domena, wiele stron
+
+Cała strona działa na jednej domenie, więc wystarczy kupić jeden adres. Przykład dla `twojadomena.pl`:
+
+| Adres | Kto na niego trafia |
+| --- | --- |
+| `twojadomena.pl` | osoba, która szuka agentki w Strzebiniu lub okolicy |
+| `twojadomena.pl/ubezpieczenia-rolne/` i sześć innych polis | osoba, która szuka konkretnego ubezpieczenia |
+| `twojadomena.pl/ubezpieczenia-koszecin/`, `…/ubezpieczenia-kalety/` | osoba, która szuka agenta w swojej miejscowości |
+| `twojadomena.pl/okolice-strzebinia/` | osoba z dalszej okolicy, do 30 km od biura |
+
+Google pokazuje w wynikach tę stronę, która najlepiej pasuje do pytania, a menu łączy wszystkie w całość. Nie kupuj osobnej domeny dla każdej miejscowości: Google podaje to jako przykład [nadużycia](https://developers.google.com/search/docs/essentials/spam-policies), jeśli takie adresy tylko kierują ludzi w jedno miejsce.
+
 ## Do uzupełnienia
 
 Tych danych nie było w źródłach. Strona ich nie pokazuje, dopóki nie wpiszesz ich w `site.config.mjs`:
@@ -39,11 +52,12 @@ Strona jest przygotowana pod wyszukiwania typu „ubezpieczenia Koszęcin” czy
    - nazwa: `Ubezpieczenia Anna Błaszczyk-Feliks`, bez dopisywania miejscowości i haseł
    - kategoria: agencja ubezpieczeniowa
    - adres, telefon i godziny dokładnie takie jak na stronie
-   - obszar usług: Strzebiń, Koszęcin, Kalety, Boronów, Woźniki, Lubliniec
+   - obszar usług: Google [nie pozwala wpisać promienia 30 km](https://support.google.com/business/answer/9157481?hl=pl), więc dodaj miejscowości po kolei (najwyżej 20): Strzebiń, Koszęcin, Kalety, Boronów, Woźniki, Lubliniec, Tarnowskie Góry, Częstochowa, Miasteczko Śląskie, Herby, Tworóg, Koziegłowy
+   - usługi, jeśli Google pokaże to pole: wszystkie rodzaje ubezpieczeń z menu strony
    - adres nowej strony oraz kilka prawdziwych zdjęć biura i Anny
    - opis do wklejenia:
 
-     > Agentka ubezpieczeniowa z biurem w Strzebiniu w gminie Koszęcin. Zajmuję się ubezpieczeniami od 1994 roku. Prowadzę multiagencję, więc porównuję oferty wielu towarzystw. Pomagam wybrać OC i AC, ubezpieczenie domu i mieszkania oraz ubezpieczenia dla firm i jednoosobowych działalności. Przyjmuję w biurze, dojeżdżam do klientów w Koszęcinie, Kaletach i okolicy, obsługuję też przez telefon i online.
+     > Agentka ubezpieczeniowa z biurem w Strzebiniu w gminie Koszęcin. Zajmuję się ubezpieczeniami od 1994 roku. Prowadzę multiagencję, więc porównuję oferty wielu towarzystw. Pomagam wybrać OC i AC, ubezpieczenie domu i mieszkania, polisę na życie, turystyczną, NNW i szkolną, a także ubezpieczenia dla firm, jednoosobowych działalności i gospodarstw rolnych. Przyjmuję w biurze i dojeżdżam do klientów do 30 km od Strzebinia, między innymi do Koszęcina, Kalet, Boronowa, Woźnik, Lublińca i Tarnowskich Gór. Obsługuję też przez telefon i online.
 
 3. **Opinie.** Poproś o nie obecnych klientów i odpowiadaj na każdą. Zasady Google zabraniają dawania czegoś w zamian i proszenia wyłącznie zadowolonych. Wiadomość do wysłania:
 
@@ -70,7 +84,7 @@ npm run check   # buduje i sprawdza linki, tytuły, opisy i dane strukturalne
 
 | Co chcesz zmienić | Gdzie |
 | --- | --- |
-| Telefon, adres, godziny, linki | `site.config.mjs` |
+| Telefon, adres, godziny, zasięg dojazdu, linki | `site.config.mjs` |
 | Treść podstron z ofertą | `src/services.mjs` |
 | Miejscowości i mapka | `src/area.mjs` |
 | Strona główna, kontakt, polityka prywatności | `src/pages.mjs` |

@@ -23,7 +23,7 @@ for (const f of ["style.css", "site.js"]) {
 
 // Jednoliterowe spójniki i przyimki nie zostają na końcu wiersza, a liczba nie odrywa się od jednostki.
 const orphans = (html) =>
-  html.replace(/>[^<]+</g, (t) => t.replace(/(^|[\s>(„])([aiouwzAIOUWZ]) (?=\S)/g, "$1$2\u00a0").replace(/(\d) (?=km\b)/g, "$1\u00a0"));
+  html.replace(/>[^<]+</g, (t) => t.replace(/(^|[\s>(„])([aiouwzAIOUWZ]) (?=\S)/g, "$1$2\u00a0").replace(/(\d) (?=(?:km|m²|ha|zł|\d{3})(?![\p{L}\d]))/gu, "$1\u00a0"));
 
 for (const p of pages) {
   const file = join(out, p.file ?? join(p.path, "index.html"));

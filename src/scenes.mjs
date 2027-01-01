@@ -126,6 +126,63 @@ export const spotDesk = () => panel(
   <path fill="#ffffff" d="m466 352 100-6 8 14H458z"/><path fill="${C.roof}" d="M92 316h54v44H92z"/><path fill="none" stroke="${C.roof}" stroke-width="8" d="M92 326c-24 0-24 26 0 26"/>
   <path fill="${C.ink}" d="M478 340h66a6 6 0 0 1 6 6v4h-78v-4a6 6 0 0 1 6-6z"/>`);
 
+const stroke = (d, c, w, extra = "") => `<path fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" d="${d}"${extra}/>`;
+const circle = (x, y, r, c) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`;
+
+// Życie: duże drzewo z huśtawką i młode drzewko obok.
+export const spotLife = () => panel(
+  `${circle(104, 96, 42, C.sun)}${cloud(236, 128, 0.9)}${hills(640, 316, 80, C.hillFar, 700)}${hills(640, 350, 50, C.hillNear, 980)}
+  <path fill="${C.grass}" d="M0 376h640v84H0z"/>
+  <path fill="${C.wood}" d="M392 398c10-62 8-118-4-166h46c-8 50-6 106 8 166z"/><path fill="${C.wood}" d="M408 282 286 226l6-12 124 46z"/>
+  ${stroke("M312 236V350M360 256V350", C.ink, 4)}<path fill="${C.roof}" d="M300 348h72v10h-72z"/>
+  ${circle(412, 156, 88, C.pineLight)}${circle(324, 184, 60, C.pineLight)}${circle(500, 178, 64, C.pineLight)}${circle(366, 104, 56, C.pineLight)}${circle(462, 104, 56, C.pineLight)}${circle(376, 120, 28, C.grass)}${circle(482, 150, 22, C.grass)}${circle(318, 176, 16, C.grass)}
+  <path fill="${C.wood}" d="M147 314h7v84h-7z"/>${circle(150, 296, 32, C.pineLight)}${circle(142, 288, 12, C.grass)}${stroke("M172 398V326", C.wallShade, 6)}${stroke("M150 342h22", C.roof, 5)}
+  ${bush(584, 396, 0.8)}${bush(60, 396, 0.6)}`);
+
+// Podróż: plaża, parasol, walizka i samolot.
+const parasol = (x, y, s) => at(x, y, s, `<path fill="${C.wall}" d="M-4-180h8V0h-8z"/>` + [0, 1, 2, 3, 4, 5].map((i) => {
+  const a = -132 + i * 44, b = a + 44;
+  return `<path fill="${i % 2 ? C.wall : C.roof}" d="M0-214Q${a * 0.86}-196 ${a}-112a22 13 0 0 0 44 0Q${b * 0.86}-196 0-214z"/>`;
+}).join("") + circle(0, -216, 7, C.ink));
+export const spotTravel = () => panel(
+  `${circle(540, 92, 44, C.sun)}${cloud(110, 96, 0.8)}${cloud(420, 150, 0.6)}
+  ${stroke("M40 190Q140 176 226 136", "#8fbcc5", 4, ' stroke-dasharray="2 13"')}
+  <g transform="translate(238 128) rotate(-14)"><path fill="#fff" d="M0 0c6-13 26-16 46-16h74c22 0 38 8 42 16-4 8-20 14-42 14H44C22 14 4 11 0 0z"/><path fill="${C.roof}" d="M2-4-16-36h20l24 24z"/><path fill="${C.grey}" d="M66 4 34 46h20L106 4z"/><path fill="${C.ink}" d="M132-9h16c5 2 8 5 10 8h-26zM50-7h9v7h-9zM68-7h9v7h-9zM86-7h9v7h-9zM104-7h9v7h-9z"/></g>
+  <path fill="#2f6f7a" d="M0 256h640v110H0z"/>${stroke("M60 284h50M250 300h64M150 322h40M470 286h60M560 316h40", "#6aa9b4", 5)}
+  <path fill="${C.ink}" d="M128 268h6v-82h-6z"/><path fill="#fff" d="M138 190 190 258h-52z"/><path fill="${C.sun}" d="M124 200v58H84z"/><path fill="${C.roof}" d="M78 264h118l-18 22H96z"/>
+  <path fill="${C.wallShade}" d="M0 350q150-34 330-12t310-10v132H0z"/>
+  ${parasol(452, 424, 1.02)}<path fill="#e0cda9" d="M400 418h104v10H400z"/>
+  <path fill="none" stroke="${C.ink}" stroke-width="7" d="M226 330v-22h52v22"/><rect x="180" y="328" width="146" height="96" rx="12" fill="${C.roof}"/><path fill="${C.roofDark}" d="M206 328h12v96h-12zM288 328h12v96h-12z"/>${circle(252, 372, 17, C.sun)}<path fill="${C.ink}" d="M198 424h18v9h-18zM290 424h18v9h-18z"/>`);
+
+// NNW: szkoła i rower.
+export const spotSchool = () => panel(
+  `${circle(560, 92, 42, C.sun)}${cloud(468, 148, 0.8)}${hills(640, 322, 70, C.hillFar, 700)}${pine(30, 384, 1.1)}${tree(610, 384, 1.2)}
+  <path fill="${C.grass}" d="M0 376h640v20H0z"/><path fill="${C.grey}" d="M0 390h640v70H0z"/>
+  <path fill="${C.ink}" d="M222 74h5v56h-5z"/><path fill="${C.roof}" d="M227 76h46l-10 13 10 13h-46z"/>
+  <path fill="${C.wall}" d="M66 212h320v178H66z"/><path fill="${C.ink}" d="M56 200h340v16H56z"/><path fill="${C.wall}" d="M166 200v-22l60-44 60 44v212H166z"/><path fill="${C.roof}" d="m226 118 82 60-10 14-72-52-72 52-10-14z"/>
+  ${circle(226, 184, 19, C.ink)}${circle(226, 184, 14, "#fff")}${stroke("M226 184v-9M226 184h7", C.ink, 3)}
+  ${win(86, 242, 48, 46)}${win(318, 242, 48, 46)}${win(86, 318, 48, 46)}${win(318, 318, 48, 46)}${win(184, 222, 34, 38)}${win(236, 222, 34, 38)}
+  <path fill="${C.ink}" d="M194 294h64v96h-64z"/><path fill="${C.glass}" d="M200 302h23v44h-23zM229 302h23v44h-23z"/>
+  ${[428, 560].map((x) => `<circle cx="${x}" cy="388" r="42" fill="none" stroke="${C.ink}" stroke-width="8"/>${circle(x, 388, 6, C.ink)}`).join("")}
+  ${stroke("M428 388h58l50-66M486 388l-22-70 74-4M428 388l40-62M560 388l-26-84", C.roof, 8)}${stroke("M464 318l-5-18M534 304l-5-22M529 282l26-6", C.ink, 7)}<path fill="${C.ink}" d="M440 292h40a5 5 0 0 1 0 10h-36z"/>${circle(486, 388, 11, C.sun)}
+  ${circle(356, 414, 17, C.sun)}${stroke("M342 408q14 8 28-1M350 429q3-14-1-29", "#d79a22", 3)}`);
+
+// Gospodarstwo: stodoła, silos, ciągnik i pole.
+export const spotFarm = () => {
+  let rows = "";
+  for (let i = -7; i < 8; i += 2) rows += `M${320 + i * 26} 336L${320 + i * 130} 460h130L${320 + (i + 1) * 26} 336z`;
+  return panel(
+    `${circle(530, 92, 44, C.sun)}${cloud(400, 120, 0.9)}${hills(640, 312, 80, C.hillFar, 700)}${pine(606, 342, 0.9)}${pine(568, 342, 0.7, C.pineLight)}
+    <path fill="${C.grass}" d="M0 336h640v124H0z"/><path fill="${C.pineLight}" d="${rows}"/>
+    <path fill="${C.grey}" d="M276 176h56v166h-56z"/><path fill="${C.ink}" d="M270 178a34 34 0 0 1 68 0z"/>${stroke("M276 214h56M276 252h56M276 290h56", "#9fb4b8", 4)}
+    <path fill="${C.roofDark}" d="M62 342V214l36-52 64-34 64 34 36 52v128z"/><path fill="${C.ink}" d="m162 112 74 38 42 62-14 10-40-56-62-32-62 32-40 56-14-10 42-62z"/>
+    <path fill="${C.wall}" d="M112 238h100v104H112z"/><path fill="${C.roof}" d="M119 245h39v90h-39zM166 245h39v90h-39z"/>${stroke("M121 247l35 86M156 247l-35 86M168 247l35 86M203 247l-35 86", C.wall, 5)}<path fill="${C.ink}" d="M142 180h40v34h-40z"/><path fill="${C.sun}" d="M148 186h28v22h-28z"/>
+    <path fill="${C.ink}" d="M516 232h9v52h-9z"/><path fill="${C.ink}" d="M392 204h92v10h-92z"/><path fill="${C.glass}" d="M402 214h72v66h-72z"/>${stroke("M402 212v72M476 212l6 72", C.ink, 7)}
+    <path fill="${C.sun}" d="M388 282h168c12 0 18 8 18 18v40H388z"/><path fill="#f0b338" d="M484 316h90v24h-90z"/><path fill="${C.wall}" d="M560 292h12v14h-12z"/>${stroke("M500 296h36M500 306h36", C.ink, 4)}
+    <path fill="${C.roof}" d="M352 342a68 68 0 0 1 130-22l-16 10a50 50 0 0 0-96 12z"/>
+    ${circle(418, 352, 54, C.ink)}${circle(418, 352, 26, C.sun)}${circle(418, 352, 8, C.ink)}${circle(546, 372, 34, C.ink)}${circle(546, 372, 15, C.sun)}`);
+};
+
 // Mapka okolicy z prawdziwych współrzędnych, w skali 17 px na kilometr.
 const OFFICE = { lat: 50.612994, lng: 18.896211 };
 export const areaMap = (towns, active) => {

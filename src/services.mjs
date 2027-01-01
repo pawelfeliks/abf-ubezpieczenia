@@ -1,14 +1,17 @@
-import { spotCar, spotHouse, spotShop } from "./scenes.mjs";
+import c from "../site.config.mjs";
+import { spotCar, spotFarm, spotHouse, spotLife, spotSchool, spotShop, spotTravel } from "./scenes.mjs";
 
 // Treść podstron z ofertą. Opisy są ogólne; konkretny zakres zawsze wynika z OWU.
+// main: true oznacza ofertę pokazaną w scenie na górze strony głównej, nav to jej nazwa na zakładce „Co przygotować”.
 export const services = [
   {
+    main: true,
     slug: "ubezpieczenia-komunikacyjne",
     nav: "Auto",
     name: "Ubezpieczenia komunikacyjne",
     title: "OC i AC Strzebiń, Koszęcin, Kalety | Anna Błaszczyk-Feliks",
     description:
-      "Ubezpieczenie samochodu OC i AC w Strzebiniu, Koszęcinie, Kaletach i okolicy. Porównanie ofert, wycena przez telefon: 604 363 681.",
+      `Ubezpieczenie samochodu OC i AC w Strzebiniu, Koszęcinie, Kaletach i okolicy. Porównanie ofert, wycena przez telefon: ${c.phone}.`,
     h1: "Ubezpieczenie samochodu: OC i AC",
     lead: "Podajesz dane auta i kierowcy, a ja sprawdzam oferty i mówię, czym naprawdę się różnią. Wycenę możesz dostać przez telefon, bez wizyty w biurze.",
     local: "Ubezpieczam kierowców ze Strzebinia, Koszęcina, Kalet i okolicy.",
@@ -33,12 +36,13 @@ export const services = [
     ],
   },
   {
+    main: true,
     slug: "ubezpieczenia-majatkowe",
     nav: "Dom",
     name: "Ubezpieczenia majątkowe",
     title: "Ubezpieczenie domu Strzebiń, Koszęcin, Kalety | Błaszczyk-Feliks",
     description:
-      "Ubezpieczenie domu i mieszkania w Strzebiniu, Koszęcinie, Kaletach i okolicy. Wariant dobrany do nieruchomości. Zadzwoń: 604 363 681.",
+      `Ubezpieczenie domu i mieszkania w Strzebiniu, Koszęcinie, Kaletach i okolicy. Wariant dobrany do nieruchomości. Zadzwoń: ${c.phone}.`,
     h1: "Ubezpieczenie domu i mieszkania",
     lead: "Dom ubezpiecza się na wypadek zdarzeń, na które nie masz wpływu. Pomogę ustalić, co warto objąć ochroną i na jaką kwotę, żeby odszkodowanie wystarczyło na naprawę.",
     local: "Ubezpieczam domy i mieszkania w Strzebiniu, Koszęcinie, Kaletach i okolicy.",
@@ -63,12 +67,13 @@ export const services = [
     ],
   },
   {
+    main: true,
     slug: "ubezpieczenia-dla-firm",
     nav: "Firma",
     name: "Ubezpieczenia dla firm",
     title: "Ubezpieczenia dla firm, Strzebiń i okolice | Anna Błaszczyk-Feliks",
     description:
-      "Ubezpieczenia dla firm i jednoosobowych działalności w Strzebiniu, Koszęcinie, Kaletach i okolicy, także dla branży IT. Zadzwoń: 604 363 681.",
+      `Ubezpieczenia dla firm i jednoosobowych działalności w Strzebiniu, Koszęcinie, Kaletach i okolicy, także dla branży IT. Zadzwoń: ${c.phone}.`,
     h1: "Ubezpieczenia dla firm i jednoosobowych działalności",
     lead: "Warsztat, sklep i programista na własnej działalności potrzebują czegoś zupełnie innego. Zaczynamy od rozmowy o tym, co robisz, i na tej podstawie przygotowuję propozycję.",
     local: "Ubezpieczam firmy w Strzebiniu, Koszęcinie, Kaletach i okolicy.",
@@ -90,6 +95,122 @@ export const services = [
     faq: [
       ["Prowadzę jednoosobową działalność w IT. Czy to też dla mnie?", "Tak. Przygotowuję propozycje również dla osób z branży IT na własnej działalności. Jeśli klient wymaga polisy, prześlij mi zapis z umowy, a dobierzemy zakres do niego."],
       ["Czy spotkanie musi odbyć się w biurze?", "Nie. Możemy omówić wszystko przez telefon lub online, mogę też przyjechać do Ciebie."],
+    ],
+  },
+  {
+    slug: "ubezpieczenia-na-zycie",
+    name: "Ubezpieczenia na życie",
+    title: "Ubezpieczenie na życie Strzebiń i okolice | Anna Błaszczyk-Feliks",
+    description:
+      `Ubezpieczenie na życie w Strzebiniu, Koszęcinie, Kaletach i okolicy. Dobiorę kwotę do kredytu i potrzeb rodziny. Zadzwoń: ${c.phone}.`,
+    h1: "Ubezpieczenie na życie",
+    lead: "Polisa na życie ma dać bliskim czas i pieniądze, gdy zabraknie Twojej pensji. Zaczynamy od rachunków i zobowiązań, które by zostały, i od tego dobieramy kwotę.",
+    local: "Spotkamy się w Strzebiniu albo u Ciebie, w Koszęcinie, Kaletach i okolicy.",
+    teaser: "Pieniądze dla bliskich i wsparcie dla Ciebie w razie poważnej choroby.",
+    art: spotLife,
+    blocks: [
+      ["Dla bliskich", "Wypłatę dostaje osoba, którą wskażesz w umowie. Te pieniądze nie wchodzą do spadku, więc nie trzeba czekać na jego podział."],
+      ["Dla Ciebie", "Do polisy zwykle można dołączyć wypłatę w razie poważnej choroby, pobytu w szpitalu, operacji albo niezdolności do pracy. Wybierasz tylko to, czego potrzebujesz."],
+    ],
+    askTitle: "Na co patrzymy, porównując oferty",
+    ask: [
+      ["Kwota", "Czy wystarczy na spłatę kredytu i na utrzymanie rodziny przez czas potrzebny, żeby stanąć na nogi."],
+      ["Karencja", "Od kiedy działa ochrona i czego nie obejmuje w pierwszych miesiącach."],
+      ["Zdrowie", "O co pyta ankieta medyczna. Wypełniamy ją zgodnie z prawdą, bo od tego może zależeć wypłata."],
+      ["Praca", "Czy masz już polisę grupową i co się z nią stanie, gdy zmienisz pracodawcę."],
+    ],
+    prepare: ["wiek i zawód osoby ubezpieczanej", "kwotę kredytów i innych zobowiązań", "informacje o leczeniu i lekach", "warunki polisy z pracy, jeśli ją masz", "dane osoby, która ma dostać pieniądze"],
+    mail: "Proszę o propozycję ubezpieczenia na życie.\n\nWiek:\nZawód:\nKwota, o której myślę:\nCzy mam polisę w pracy (tak / nie):\nTelefon do kontaktu:\n",
+    faq: [
+      ["Mam polisę grupową w pracy. Czy potrzebuję drugiej?", "Sprawdź w niej kwotę i to, co się stanie po odejściu z firmy. Jeśli suma nie pokryje zobowiązań rodziny, możesz mieć polisę indywidualną niezależnie od grupowej."],
+      ["Bank chce polisy na życie do kredytu. Czy muszę wziąć jego ofertę?", "Zwykle możesz przynieść własną, jeśli spełnia wymagania banku. Przygotuj listę tych wymagań, a porównamy oferty."],
+    ],
+  },
+  {
+    slug: "ubezpieczenia-turystyczne",
+    name: "Ubezpieczenia turystyczne",
+    title: "Ubezpieczenie turystyczne, Strzebiń i okolice | Błaszczyk-Feliks",
+    description:
+      `Ubezpieczenie na wakacje, narty i wyjazd do pracy. Strzebiń, Koszęcin, Kalety i okolice albo przez telefon: ${c.phone}.`,
+    h1: "Ubezpieczenie turystyczne",
+    lead: "Przed wakacjami, nartami albo wyjazdem do pracy wystarczy jeden telefon. Powiedz, dokąd jedziesz i co będziesz tam robić, a dobiorę zakres do wyjazdu.",
+    local: "Polisę załatwisz przez telefon albo w biurze w Strzebiniu.",
+    teaser: "Leczenie za granicą, ratownictwo i transport do domu, których nie pokryje karta EKUZ.",
+    art: spotTravel,
+    blocks: [
+      ["Leczenie i transport", "Karta EKUZ działa tylko w publicznych placówkach i nie obejmuje transportu do Polski. Polisa turystyczna uzupełnia te braki do kwoty zapisanej w umowie."],
+      ["Ratownictwo, OC i bagaż", "W części krajów, na przykład na Słowacji, za akcję ratunkową w górach płaci poszkodowany. Do polisy można też dołączyć szkody wyrządzone innym i utratę bagażu."],
+    ],
+    askTitle: "O co pytam przed wyjazdem",
+    ask: [
+      ["Kraj", "Od niego zależy, jaka suma na leczenie ma sens. W USA rachunki są znacznie wyższe niż w Europie."],
+      ["Zdrowie", "Czy ktoś choruje przewlekle. Zaostrzenie choroby często trzeba dodać do polisy osobno."],
+      ["Sport", "Czy planujecie narty, nurkowanie albo wspinaczkę. Nie każda polisa obejmuje je od razu."],
+      ["Alkohol", "Czy ochrona ma działać także po winie do kolacji. W wielu polisach to osobna klauzula."],
+    ],
+    prepare: ["kraj i daty wyjazdu", "wiek wszystkich podróżnych", "planowane sporty i atrakcje", "informację o chorobach przewlekłych", "cel wyjazdu: wypoczynek czy praca"],
+    mail: "Proszę o wycenę ubezpieczenia turystycznego.\n\nKraj:\nDaty wyjazdu:\nLiczba i wiek osób:\nPlanowane sporty:\nTelefon do kontaktu:\n",
+    faq: [
+      ["Czy karta EKUZ wystarczy?", "Warto ją mieć, ale nie zastępuje polisy. Działa tylko w publicznej służbie zdrowia, na zasadach kraju, w którym jesteś, i nie pokrywa transportu do Polski."],
+      ["Kiedy najlepiej kupić polisę?", "Kilka dni przed wyjazdem. Ochrona nie zawsze działa od razu po zakupie, a jeśli kupisz polisę dopiero za granicą, bywa, że trzeba na nią czekać kilka dni."],
+    ],
+  },
+  {
+    slug: "ubezpieczenia-nnw",
+    name: "Ubezpieczenia NNW i szkolne",
+    title: "Ubezpieczenie NNW i szkolne, Strzebiń i okolice | Błaszczyk-Feliks",
+    description:
+      `NNW dla dzieci i dorosłych, polisy szkolne. Strzebiń, Koszęcin, Kalety i okolice. Pomogę wybrać sumę i zakres. Zadzwoń: ${c.phone}.`,
+    h1: "Ubezpieczenie NNW dla dzieci i dorosłych",
+    lead: "NNW wypłaca pieniądze po wypadku, na przykład po złamaniu na boisku albo upadku z roweru. Pomogę wybrać polisę dla dziecka, dla Ciebie albo dla całej rodziny.",
+    local: "Ubezpieczam uczniów i dorosłych ze Strzebinia, Koszęcina, Kalet i okolicy.",
+    teaser: "Wypłata po wypadku dziecka lub dorosłego, w szkole, w pracy i po godzinach.",
+    art: spotSchool,
+    blocks: [
+      ["Dla dziecka", "Polisa szkolna jest dobrowolna, więc nie musisz brać tej, którą proponuje szkoła. Możesz wybrać dziecku własną, z wyższą sumą i ochroną przez całą dobę."],
+      ["Dla dorosłych", "Przydaje się zwłaszcza wtedy, gdy pracujesz fizycznie, uprawiasz sport albo prowadzisz działalność i każdy tydzień bez pracy to utracony dochód."],
+    ],
+    askTitle: "Co odróżnia dobrą polisę od taniej",
+    ask: [
+      ["Suma", "Wypłata to zwykle procent sumy ubezpieczenia. Przy 10 000 zł i uszczerbku 5% będzie to 500 zł."],
+      ["Godziny", "Czy ochrona działa całą dobę, czy tylko w szkole albo w pracy."],
+      ["Sport", "Czy obejmuje treningi w klubie i zawody. Często trzeba to dodać."],
+      ["Próg", "Czy pieniądze należą się też za drobne urazy, czy dopiero od określonego uszczerbku."],
+    ],
+    prepare: ["wiek osób do ubezpieczenia", "uprawiane sporty", "zawód, jeśli to polisa dla dorosłego", "obecną polisę szkolną lub z pracy"],
+    mail: "Proszę o propozycję ubezpieczenia NNW.\n\nDla kogo (dziecko / dorosły / rodzina):\nWiek:\nUprawiane sporty:\nTelefon do kontaktu:\n",
+    faq: [
+      ["Czy ubezpieczenie szkolne jest obowiązkowe?", "Nie, NNW ucznia jest dobrowolne. Przy wycieczce zagranicznej zasady są inne, więc zapytaj o nie szkołę."],
+      ["Czy można mieć dwie polisy NNW?", "Tak. Wypłaty z NNW zwykle się sumują, więc polisa indywidualna może uzupełniać szkolną albo grupową."],
+    ],
+  },
+  {
+    slug: "ubezpieczenia-rolne",
+    name: "Ubezpieczenia rolne",
+    title: "Ubezpieczenia rolne Koszęcin, Woźniki, Lubliniec | Błaszczyk-Feliks",
+    description:
+      `OC rolnika, budynki, maszyny i uprawy. Dojeżdżam do gospodarstw do ${c.travelKm} km od Strzebinia. Sprawdzę obecne polisy. Zadzwoń: ${c.phone}.`,
+    h1: "Ubezpieczenia dla rolników",
+    lead: "Kto ma gospodarstwo powyżej 1 ha, zwykle musi mieć dwie polisy: OC rolnika i ubezpieczenie budynków. Sprawdzę, czy masz obie i czy kwoty odpowiadają temu, co stoi na podwórku.",
+    local: `Dojeżdżam do gospodarstw w gminach Koszęcin, Woźniki, Boronów i dalej, do ${c.travelKm} km od Strzebinia.`,
+    teaser: "Obowiązkowe OC rolnika i budynki, a do tego maszyny, zwierzęta i uprawy.",
+    art: spotFarm,
+    blocks: [
+      ["OC rolnika", "Obowiązkowe. Pokrywa szkody, które inni poniosą w związku z prowadzeniem gospodarstwa, na przykład gdy zwierzę wybiegnie na drogę."],
+      ["Budynki rolnicze", "Obowiązek dotyczy budynków powyżej 20 m², także nieużywanych. Polisa chroni między innymi od ognia, huraganu, gradu i powodzi, ale nie obejmuje maszyn ani zwierząt w środku."],
+    ],
+    askTitle: "Co sprawdzamy w gospodarstwie",
+    ask: [
+      ["Wartość", "Czy sumy ubezpieczenia odpowiadają dzisiejszym kosztom odbudowy."],
+      ["Maszyny", "Ciągnik i przyczepa potrzebują osobnego OC. Pozostały sprzęt można ubezpieczyć dobrowolnie."],
+      ["Uprawy", "Do składki za uprawy i zwierzęta może dopłacić państwo. Zasady się zmieniają, więc sprawdzimy aktualne."],
+      ["Właściciel", "Po przejęciu gospodarstwa dotychczasowe polisy nie przedłużą się same na kolejny rok."],
+    ],
+    prepare: ["powierzchnię użytków rolnych", "listę budynków z powierzchnią i rokiem budowy", "rodzaj produkcji i liczbę zwierząt", "listę maszyn", "obecne polisy"],
+    mail: "Proszę o propozycję ubezpieczenia gospodarstwa.\n\nMiejscowość:\nPowierzchnia gospodarstwa:\nBudynki:\nMaszyny i zwierzęta:\nTelefon do kontaktu:\n",
+    faq: [
+      ["Stodoła stoi pusta. Czy muszę ją ubezpieczać?", "Zwykle tak, jeśli ma ponad 20 m². Wyjątków jest niewiele, więc opisz mi budynek, a sprawdzę, czy któryś Cię dotyczy."],
+      ["Przejmuję gospodarstwo po rodzicach. Co z polisami?", "Działają do końca okresu, na który je zawarto, ale nie przedłużą się automatycznie. Zmianę właściciela zgłasza się towarzystwu w ciągu 14 dni."],
     ],
   },
 ];

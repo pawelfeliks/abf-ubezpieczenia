@@ -1,6 +1,6 @@
 import c from "../site.config.mjs";
 import { services } from "./services.mjs";
-import { around, towns } from "./area.mjs";
+import { around, farTowns, towns } from "./area.mjs";
 
 export const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 export const url = (path) => c.siteUrl.replace(/\/$/, "") + path;
@@ -44,7 +44,7 @@ const agencyLd = () => ({
     "@type": "OpeningHoursSpecification", dayOfWeek: h.days.map((d) => days[d]), opens: h.open, closes: h.close,
   })),
   hasMap: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${c.street}, ${c.postalCode} ${c.city}`)}`,
-  areaServed: [{ "@type": "City", name: c.city, sameAs: "https://en.wikipedia.org/wiki/Strzebi%C5%84" }, ...towns.map(city)],
+  areaServed: [{ "@type": "City", name: c.city, sameAs: "https://en.wikipedia.org/wiki/Strzebi%C5%84" }, ...[...towns, ...farTowns].map(city), { "@type": "GeoCircle", geoMidpoint: { "@type": "GeoCoordinates", latitude: c.geo.lat, longitude: c.geo.lng }, geoRadius: c.travelKm * 1000 }],
   hasOfferCatalog: {
     "@type": "OfferCatalog",
     name: "Ubezpieczenia",
@@ -55,8 +55,10 @@ const agencyLd = () => ({
 });
 
 export function layout({ path, title, description, body, ld = [], crumbs, noindex, asset }) {
-  const nav = [...services.map((s) => [`/${s.slug}/`, s.nav]), [`/${around.slug}/`, "Okolica"], ["/#o-mnie", "O mnie"], ["/kontakt/", "Kontakt"]];
-  const links = nav.map(([h, t]) => `<a href="${h}"${h === path ? ' aria-current="page"' : ""}>${t}</a>`).join("");
+  const link = ([h, t]) => `<a href="${h}"${h === path ? ' aria-current="page"' : ""}>${t}</a>`;
+  const offer = services.map((s) => link([`/${s.slug}/`, s.name])).join("");
+  const rest = [[`/${around.slug}/`, "Okolica"], ["/#o-mnie", "O mnie"], ["/kontakt/", "Kontakt"]].map(link).join("");
+  const inOffer = services.some((s) => `/${s.slug}/` === path);
   const graph = [agencyLd(), ...ld];
   const trail = crumbs && [["Strona główna", "/"], ...crumbs];
   if (trail) graph.push({
@@ -98,9 +100,9 @@ ${noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" hr
 <a class="skip" href="#tresc">Przejdź do treści</a>
 <header class="top"><div class="wrap top-in">
 <a class="brand" href="/"><strong>${c.name}</strong><span>ubezpieczenia</span></a>
-<nav class="nav" aria-label="Główna">${links}</nav>
+<nav class="nav" aria-label="Główna"><details class="drop${inOffer ? " on" : ""}"><summary>Oferta</summary><div>${offer}</div></details>${rest}</nav>
 ${callShort}
-<details class="menu"><summary>Menu</summary><nav aria-label="Menu mobilne">${links}</nav></details>
+<details class="menu"><summary>Menu</summary><nav aria-label="Menu mobilne">${offer}${rest}</nav></details>
 </div></header>
 <main id="tresc">
 ${trailHtml}${body}
