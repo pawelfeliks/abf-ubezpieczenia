@@ -3,8 +3,8 @@
 // a `npm run build` wypisuje ich listę.
 export default {
   // Docelowy adres strony. Trafia do canonical, sitemap.xml i podglądów linków.
-  // Zmień po podpięciu własnej domeny albo gdy Cloudflare nada inny adres pages.dev.
-  siteUrl: "https://abf-ubezpieczenia.pages.dev",
+  // Teraz to adres z Cloudflare: nazwa projektu i subdomena konta. Zmień po podpięciu własnej domeny.
+  siteUrl: "https://abf-ubezpieczenia.peterneumann7695.workers.dev",
 
   name: "Anna Błaszczyk-Feliks",
   business: "Ubezpieczenia Anna Błaszczyk-Feliks",

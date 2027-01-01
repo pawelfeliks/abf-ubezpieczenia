@@ -1,3 +1,8 @@
+# Strona działa w Cloudflare jako Worker z samymi plikami statycznymi, bez kodu na serwerze.
+# name musi być takie samo jak nazwa projektu w panelu Cloudflare, inaczej publikacja się zatrzyma.
 name = "abf-ubezpieczenia"
-pages_build_output_dir = "./dist"
 compatibility_date = "2026-12-01"
+
+[assets]
+directory = "./dist"
+not_found_handling = "404-page"

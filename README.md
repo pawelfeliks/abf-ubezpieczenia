@@ -1,6 +1,6 @@
 # Ubezpieczenia Anna Błaszczyk-Feliks
 
-Statyczna strona agentki ubezpieczeniowej, przygotowana do publikacji na Cloudflare Pages. Bez frameworka i bez zależności: `build.mjs` składa gotowe pliki HTML w katalogu `dist/`.
+Statyczna strona agentki ubezpieczeniowej, publikowana w Cloudflare jako Worker z samymi plikami statycznymi. Bez frameworka i bez zależności: `build.mjs` składa gotowe pliki HTML w katalogu `dist/`.
 
 ## Jedna domena, wiele stron
 
@@ -28,26 +28,37 @@ Tych danych nie było w źródłach. Strona ich nie pokazuje, dopóki nie wpisze
 
 Przed publikacją Anna powinna przeczytać opisy ubezpieczeń (`src/services.mjs`), strony miejscowości (`src/area.mjs`), częste pytania i politykę prywatności (`src/pages.mjs`).
 
-## Publikacja na Cloudflare Pages
+## Publikacja w Cloudflare
 
-1. W panelu Cloudflare otwórz **Workers & Pages**, wybierz **Create application**, a na dole strony przejście do Pages (**Get started** lub **Continue to Pages**).
-2. Wybierz **Import an existing Git repository** i wskaż to repozytorium.
-3. Ustaw:
-   - Project name: `abf-ubezpieczenia`
-   - Production branch: `main`
+Ustawienia są w `wrangler.toml`, więc w panelu wystarczy wskazać repozytorium.
+
+1. W panelu Cloudflare otwórz **Workers & Pages**, kliknij **Create application**, a potem **From Git repository**.
+2. Wybierz GitHub i repozytorium `abf-ubezpieczenia`.
+3. Sprawdź, czy formularz ma te wartości:
+   - nazwa projektu: `abf-ubezpieczenia`, dokładnie taka jak `name` w `wrangler.toml`, inaczej [publikacja się zatrzyma](https://developers.cloudflare.com/workers/ci-cd/builds/troubleshoot/)
    - Build command: `npm run build`
-   - Build output directory: `dist`
+   - Deploy command: `npx wrangler deploy`
 4. Zapisz i opublikuj (**Save and Deploy**).
-5. Jeśli Cloudflare nada inny adres niż `https://abf-ubezpieczenia.pages.dev` albo podepniesz własną domenę, zmień `siteUrl` w `site.config.mjs`. Od tego zależą adresy kanoniczne, mapa strony i podglądy linków.
-6. Przejdź przez listę z rozdziału [Pozycjonowanie](#pozycjonowanie-co-zrobić-poza-stroną).
+5. Strona będzie pod adresem `https://abf-ubezpieczenia.peterneumann7695.workers.dev`. Jeśli Cloudflare pokaże inny, wpisz go jako `siteUrl` w `site.config.mjs`. Od tego zależą adresy kanoniczne, mapa strony i podglądy linków.
 
-Każda kolejna zmiana na gałęzi produkcyjnej publikuje się sama. Można też wdrożyć z własnego komputera: `npm run deploy`.
+Każda kolejna zmiana na gałęzi `main` publikuje się sama. Można też wdrożyć z własnego komputera: `npm run deploy`.
+
+### Własna domena
+
+Adres `workers.dev` nadaje się na próbę. Dla strony firmy Cloudflare [zaleca własną domenę](https://developers.cloudflare.com/workers/configuration/routing/workers-dev/).
+
+1. Kup domenę u polskiego rejestratora. Cloudflare [nie sprzedaje domen .pl](https://www.cloudflare.com/tld-policies/).
+2. Dodaj ją w Cloudflare w dziale **Domains**, a u rejestratora zmień serwery DNS na te, które poda Cloudflare. Worker [działa tylko z domeną obsługiwaną przez Cloudflare](https://developers.cloudflare.com/workers/configuration/routing/custom-domains/).
+3. W projekcie `abf-ubezpieczenia` otwórz zakładkę **Domains** i dodaj domenę jako **Custom Domain**, osobno bez `www` i z `www`.
+4. Wpisz nowy adres jako `siteUrl` w `site.config.mjs`.
+5. Gdy strona działa już pod nową domeną, dopisz w `wrangler.toml` nad `[assets]` linię `workers_dev = false`. Stary adres przestanie działać i Google nie zobaczy tej samej strony w dwóch miejscach.
+6. Przejdź przez listę z następnego rozdziału.
 
 ## Pozycjonowanie: co zrobić poza stroną
 
 Strona jest przygotowana pod wyszukiwania typu „ubezpieczenia Koszęcin” czy „OC Kalety”. Przy takich hasłach Google pokazuje jednak najpierw mapę z firmami, a o miejscu na niej decydują [trafność, odległość i rozpoznawalność firmy](https://support.google.com/business/answer/7091?hl=pl). Pozycji nie da się kupić ani zagwarantować. Najwięcej dają kroki poniżej, w tej kolejności.
 
-1. **Własna domena przed startem.** Zmiana adresu po kilku miesiącach oznacza przenoszenie wypracowanej pozycji. Po podpięciu domeny w Cloudflare popraw `siteUrl` w `site.config.mjs`.
+1. **Własna domena przed startem.** Zmiana adresu po kilku miesiącach oznacza przenoszenie wypracowanej pozycji. Kroki są w rozdziale [Własna domena](#własna-domena).
 2. **Wizytówka Google (Profil Firmy).** Zweryfikuj ją i uzupełnij:
    - nazwa: `Ubezpieczenia Anna Błaszczyk-Feliks`, bez dopisywania miejscowości i haseł
    - kategoria: agencja ubezpieczeniowa
@@ -91,6 +102,7 @@ npm run check   # buduje i sprawdza linki, tytuły, opisy i dane strukturalne
 | Wygląd | `src/style.css` |
 | Ilustracje | `src/scenes.mjs` |
 | Obraz podglądu linku i ikony | `static/` |
+| Ustawienia publikacji | `wrangler.toml` |
 
 Nagłówki bezpieczeństwa w `static/_headers` pozwalają tylko na pliki z tej strony. Jeśli dodasz analitykę, mapę lub inny zewnętrzny skrypt, dopisz tam jego adres i zaktualizuj politykę prywatności.
 
